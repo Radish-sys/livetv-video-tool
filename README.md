@@ -90,9 +90,45 @@ again replaces it.
 - The **Live TV** channel plays every installed video by itself.
 - To put them on another TV station: right-click the world, **Radio Stations**, pick the station, tick
   the songs.
-- On a server, the pack goes in the server's mod list like any mod. A pack made with **New pack...** is
-  already in your Workshop folder: upload it from the game's Workshop menu (edit `workshop.txt` first
-  if you want a different description or `visibility=public`).
+- On a server, the pack goes in the server's mod list like any mod: upload it to the Workshop first
+  (below).
+
+## 5. Upload your pack to the Workshop
+
+A pack made with **New pack...** is already in your `Zomboid\Workshop` folder, ready to go.
+
+**1.** On the game's main menu, click **Workshop**.
+
+![Main menu](docs/upload-1-main-menu.png)
+
+**2.** Click **Create and update items**.
+
+![Workshop menu](docs/upload-2-workshop-menu.png)
+
+**3.** Pick your pack's folder (here `brainrotpak`) and click **Next**.
+
+![Choose the folder](docs/upload-3-choose-folder.png)
+
+**4.** Check the title, description, tags and visibility, then **Next**. They come from your pack's
+`workshop.txt`. It starts as **Unlisted** (only people with the link can find it); pick **Public** to
+list it. The picture is the pack's `preview.png`: replace that file to use your own.
+
+![Item details](docs/upload-4-item-details.png)
+
+**5.** The first time, pick **This is a new workshop item**. To update it later, pick **existing item**
+and enter its Workshop ID (the number at the end of its Workshop page's address).
+
+![New or existing](docs/upload-5-new-or-existing.png)
+
+**6.** Click **OK** to confirm, and wait for the upload to finish.
+
+![Confirm](docs/upload-6-confirm-upload.png)
+
+To add more videos later: add clips to the same pack in the tool, **Convert**, and upload it again as
+an existing item.
+
+On a server, add the pack's Workshop ID to `WorkshopItems=` and its mod id to `Mods=` in the server's
+settings, next to Live TV's.
 
 ## Options
 
