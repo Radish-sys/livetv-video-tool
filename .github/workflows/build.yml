@@ -1,0 +1,60 @@
+# Builds "LiveTV Video Tool.exe" on GitHub's Windows machines and puts it in a zip with ffmpeg
+# (and ffmpeg's license), attached to a Release. Runs when you push a version tag
+# (git tag v0.14 && git push origin v0.14), or by hand from the Actions tab (then the zip is only
+# kept as a download on that run's page).
+name: Build the exe
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the exe
+        run: |
+          python -m pip install --upgrade pip pyinstaller
+          pyinstaller --noconfirm --onefile --windowed --name "LiveTV Video Tool" --icon icon.ico --add-data "icon.png;." "LiveTV Video Tool.pyw"
+
+      - name: Get ffmpeg
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip -OutFile ffmpeg.zip
+          Expand-Archive ffmpeg.zip -DestinationPath ffmpeg
+          $build = Get-ChildItem ffmpeg -Directory | Select-Object -First 1
+          New-Item -ItemType Directory release | Out-Null
+          Copy-Item "dist\LiveTV Video Tool.exe", README.md, LICENSE release\
+          Copy-Item "$($build.FullName)\bin\ffmpeg.exe" release\
+          Copy-Item "$($build.FullName)\LICENSE" release\ffmpeg-LICENSE.txt
+          @"
+          ffmpeg.exe is ffmpeg ($($build.Name)), built by Gyan Doshi: https://www.gyan.dev/ffmpeg/builds/
+          It is licensed under the GNU GPL version 3: see ffmpeg-LICENSE.txt.
+          Its source code: https://ffmpeg.org/download.html (and the build's own sources, linked from the page above).
+          The Live TV video tool only runs it; it's a separate program under its own license.
+          "@ | Set-Content release\ffmpeg-README.txt
+          $name = if ($env:GITHUB_REF_TYPE -eq "tag") { "LiveTV-Video-Tool-$env:GITHUB_REF_NAME.zip" } else { "LiveTV-Video-Tool.zip" }
+          Compress-Archive release\* $name
+          "ZIP=$name" | Out-File -Append $env:GITHUB_ENV
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LiveTV-Video-Tool
+          path: ${{ env.ZIP }}
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP }}
+          generate_release_notes: true

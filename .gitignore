@@ -1,0 +1,10 @@
+*.mp4
+*.webm
+*.mkv
+*.mov
+__pycache__/
+build/
+dist/
+*.spec
+ffmpeg.exe
+ffprobe.exe
