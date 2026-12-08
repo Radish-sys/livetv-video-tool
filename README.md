@@ -30,6 +30,8 @@ Then download this repo (Code, Download ZIP) and unzip it. You need `LiveTV Vide
 
 ## The easy way: the window
 
+![The LiveTV Video Tool window](screenshot.png)
+
 Double-click **`LiveTV Video Tool.exe`** (or **`LiveTV Video Tool.pyw`** with Python).
 
 - **New pack...** makes a video pack mod for you (step 2 below, done), ready for the Workshop: it goes in
